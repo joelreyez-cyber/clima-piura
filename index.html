@@ -1770,7 +1770,7 @@ const SAT_LAYER="GOES-East_ABI_GeoColor",GIBS="https://gibs.earthdata.nasa.gov/w
 async function latestSatTime(){
   const now=new Date(),from=new Date(now-5*3600e3);const iso=x=>x.toISOString().slice(0,16)+":00Z";
   const r=await fetch(`${GIBS}/1.0.0/${SAT_LAYER}/default/GoogleMapsCompatible_Level7/all/${iso(from)}--${iso(new Date(+now+3600e3))}.xml`);
-  if(!r.ok)throw 0;const txt=await r.text();const m=[...txt.matchAll(/<Domain>[^/<]+\/([^/<]+)\/PT10M<\/Domain>/g)];
+  if(!r.ok)throw 0;const txt=await r.text();const m=[...txt.matchAll(/\/([^/<,]+)\/PT10M/g)];
   if(!m.length)throw 0;return new Date(m[m.length-1][1]);
 }
 function satLabel(t){const mins=Math.round((Date.now()-t)/60000);const lt=t.toLocaleTimeString("es-PE",{timeZone:"America/Lima",hour:"numeric",minute:"2-digit"});return `Satélite ${lt} · hace ${mins} min`}
